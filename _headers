@@ -1,0 +1,11 @@
+# Cloudflare Workers statik varlıkları bu başlıkları uygular. Panel ve API aynı adrestedir (connect-src 'self').
+/*
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: no-referrer
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Strict-Transport-Security: max-age=31536000
+  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+/yonetim.html
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: no-store

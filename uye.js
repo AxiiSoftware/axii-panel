@@ -209,7 +209,7 @@ function istCiz(k) {
   var w = P.el("div", "", "tw"); w.appendChild(tbl); kap.appendChild(w);
 }
 
-var MODAD = { MC: "Görev Kitabı", OTO: "Enerji Parçası", MR: "Okey Kart Seti", LN: "Lonca Bağışı", YN: "Yutnori Kart Seti", HOME: "Otomasyon seçili değil" };
+var MODAD = { MC: "Görev Kitabı", OTO: "Enerji Parçası", MR: "Okey Kart Seti", LN: "Lonca Bağışı", YN: "Yutnori Kart Seti", CT: "Client Takip", HOME: "Otomasyon seçili değil" };
 
 // Uzaktan komut: panel komutu bırakır, uygulama kısa sürede alır ve sonucu bildirir.
 function komut(k, id, ad, arg) {
@@ -259,7 +259,8 @@ function kontrolCiz(k) {
   k.oto.className = "dr " + (kt.calisiyor ? "ok" : "soft");
   k.bsBtn.textContent = kt.calisiyor ? "Durdur" : "Başlat"; k.bsBtn.className = kt.calisiyor ? "dur" : ""; k.bsBtn.disabled = kilit;
   k.cliDr.textContent = k.kapali ? "Bilinmiyor" : (kt.client ? "Açık" : "Kapalı"); k.cliDr.className = "dr " + (k.kapali ? "soft" : (kt.client ? "ok" : "bad"));
-  k.acBtn.disabled = kilit; k.acBtn.textContent = kt.client ? "Clienti Yeniden Başlat" : "Clienti Yeniden Aç";
+  var ctMod = kt.mod === "CT";
+  k.acBtn.disabled = kilit || ctMod; k.acBtn.title = ctMod ? "Client Takip otomasyonunda kullanılmaz" : ""; k.acBtn.textContent = kt.client ? "Clienti Yeniden Başlat" : "Clienti Yeniden Aç";
   function sw(o, acik, kilitli) { o.giris.checked = acik; o.giris.disabled = kilitli; o.kok.classList.toggle("kapali", kilitli); }
   sw(k.tTop, !!kt.toplama, kilit); sw(k.tBag, kt.bag === "baglan", kilit || !!kt.calisiyor); sw(k.tAv, kt.bag === "baglan_av", kilit || !!kt.calisiyor);
   k.tBag.kok.title = k.tAv.kok.title = kt.calisiyor ? "Otomasyon çalışırken değiştirilemez, önce durdur." : "";
@@ -312,7 +313,7 @@ function cihazlariCiz(liste, simdi) {
             ist: P.el("div", "", "gizli"), donem: 0, veri: null, mesgul: false, kapali: false, sonC: null,
             kp: P.el("div", "", "kp"), kontYok: P.el("div", "", "msg soft gizli"), kmsg: P.el("div", "", "msg"),
             oto: P.el("div", "", "dr"), bsBtn: P.el("button", "Başlat"), cliDr: P.el("div", "", "dr"), acBtn: P.el("button", "Clienti Yeniden Aç", "o"),
-            btn: P.el("button", "Ekran görüntüsü al", "o"), tTop: anahtarKur("Otomatik Toplama"), tBag: anahtarKur("Otomatik Yeniden Bağlan"), tAv: anahtarKur("Yeniden Bağlan + Oto Av") };
+            btn: P.el("button", "Client görüntülerini al", "o"), tTop: anahtarKur("Otomatik Toplama"), tBag: anahtarKur("Otomatik Yeniden Bağlan"), tAv: anahtarKur("Yeniden Bağlan + Oto Av") };
       var sol = P.el("div"), sag = P.el("div", "", "row");
       sol.appendChild(k.nokta); sol.appendChild(k.ad); sol.appendChild(k.rozet);
       sag.appendChild(k.istBtn); sag.appendChild(k.ayarBtn);
@@ -365,10 +366,10 @@ function gGetir(id, ad) {
   if (!oturum()) return;
   gKapatYerel(); gCihaz = id; $("gBaslik").textContent = "Client görüntüsü: " + ad;
   butonlar(true);
-  P.yaz($("gMsg"), ad + " bilgisayarından görüntü isteniyor...", "soft");
+  P.yaz($("gMsg"), ad + " bilgisayarından client görüntüsü isteniyor (Client Takip açıksa client’lar + canlı önizleme paneli) (birkaç saniye sürebilir)...", "soft");
   P.api("/v1/uye/goruntu-iste", { cihaz: id }).then(function (j) {
     if (!j.ok) { P.yaz($("gMsg"), P.hataMetni(j), "bad"); gDurdur(); return; }
-    gBitis = Date.now() + 45000;
+    gBitis = Date.now() + 80000;
     gZam = setInterval(function () { gSor(id); }, 3000);
   }).catch(function () { P.yaz($("gMsg"), "Sunucuya ulaşılamadı.", "bad"); gDurdur(); });
 }

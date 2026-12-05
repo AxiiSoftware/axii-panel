@@ -1,6 +1,5 @@
 <!doctype html>
 <html lang="tr"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src https://axii-lisans.axiisoftwaresystems.workers.dev; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Axii Software</title>
 <link rel="icon" href="logo.png">
@@ -13,7 +12,7 @@
     <button id="hKim" class="o"></button>
     <div class="acilir gizli" id="hAcilir">
       <a id="sifreLink">Şifre değiştir</a>
-      <a id="yonLink" href="https://axii-lisans.axiisoftwaresystems.workers.dev/yonetim" class="gizli">Yönetim paneli</a>
+      <a id="yonLink" href="yonetim.html" class="gizli">Yönetim paneli</a>
       <a id="cikis">Çıkış yap</a>
     </div>
   </div>
@@ -149,7 +148,7 @@
           <li>Client’ın açık mı kapalı mı olduğunu görür, kapalıysa <b>Clienti Yeniden Aç</b> ile uzaktan açarsın. Client açılınca otomatik seçilir.</li>
           <li>Otomasyonun çalışıp çalışmadığını görür, <b>Başlat</b> ve <b>Durdur</b> ile uzaktan yönetirsin.</li>
           <li>Otomatik Toplama ve Otomatik Yeniden Bağlan seçeneklerinin açık olanlarını görür, istediğini açıp kapatırsın.</li>
-          <li>İstediğin client’ın anlık ekran görüntüsünü alırsın.</li>
+          <li>Bilgisayarındaki açık tüm client’ların anlık görüntüsünü tek sayfada alırsın; Client Takip açıksa izlenen client’lar ile makroya yapışık canlı önizleme paneli aynı görüntüde gelir.</li>
           <li>Her client’ın 24 saat, 1 hafta ve 1 aylık istatistiklerini görürsün.</li>
         </ul>
       </div>
@@ -180,7 +179,7 @@
           <h3 id="gBaslik">Client görüntüsü</h3>
           <button id="gKapat" class="o k">Kapat ve sil</button>
         </div>
-        <img id="gImg" class="goruntu" alt="Client görüntüsü">
+        <img id="gImg" class="goruntu" alt="Client görüntüleri">
       </div>
       <div class="msg soft" id="gMsg"></div>
     </section>

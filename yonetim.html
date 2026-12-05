@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Axii Yönetim</title>
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="panel.css">
+</head><body>
+
+<div class="kapi" id="giris">
+  <div class="marka"><img src="logo.png" alt="">Axii Yönetim</div>
+  <div class="card">
+    <div class="row"><input id="ep" class="tam" type="email" placeholder="E-posta" autocomplete="username"></div>
+    <div class="row"><input id="tok" class="tam" type="password" placeholder="Şifre" autocomplete="current-password"></div>
+    <div class="row gizli" id="kodSatir"><input id="kod" class="tam" inputmode="numeric" maxlength="6" placeholder="Doğrulama kodu (6 hane)" autocomplete="one-time-code"></div>
+    <div class="row"><button id="girisBtn">Giriş</button><a class="btn o" href="index.html">Ana sayfa</a></div>
+    <div class="msg" id="girisMsg"></div>
+  </div>
+</div>
+
+<div class="kapi gizli" id="totpKur">
+  <div class="marka"><img src="logo.png" alt="">İki adımlı doğrulama</div>
+  <div class="card">
+    <p class="not">Yönetici hesapları için doğrulama uygulaması (Google Authenticator, Microsoft Authenticator, Aegis vb.) zorunludur. Aşağıdaki anahtarı uygulamaya elle ekle, ardından üretilen 6 haneli kodu gir.</p>
+    <div class="row"><button id="tKurBtn" class="o">Anahtar üret</button></div>
+    <div id="tAnahtar" class="gizli">
+      <label>Hesap anahtarı (zaman tabanlı, 6 hane, 30 sn)</label>
+      <pre id="tSir"></pre>
+      <label>Uygulamanın QR istediği durumda bu adres</label>
+      <pre id="tUri"></pre>
+      <div class="row"><input id="tKod" inputmode="numeric" maxlength="6" placeholder="6 haneli kod"><button id="tOnayBtn">Onayla</button></div>
+    </div>
+    <div class="msg" id="tMsg"></div>
+  </div>
+</div>
+
+<div class="w gizli" id="app">
+  <aside class="side" id="side"></aside>
+  <main class="main">
+
+    <section data-s="ozet">
+      <h2>Özet</h2>
+      <p class="alt-baslik">Sistemin anlık durumu ve Cloudflare plan kullanımı.</p>
+      <div id="ozetUyari"></div>
+      <div class="kolonlar" id="ozetKutular"></div>
+      <div class="card" id="ozetKullanim"></div>
+      <div class="row"><button class="o" id="ozetYenile">Yenile</button><button class="o" id="yedekBtn">Veritabanı yedeğini indir</button></div>
+      <div class="msg" id="ozetMsg"></div>
+    </section>
+
+    <section data-s="lis" hidden>
+      <h2>Lisanslar</h2>
+      <p class="alt-baslik">Oluşturma, süre, askıya alma, devir ve iptal.</p>
+
+      <div class="card gizli" id="imzaKart">
+        <h3>İmza anahtarı (tek seferlik kurulum)</h3>
+        <p class="not">Sunucuda SIGNING_KEY tanımlı değil. Özel anahtarı paylaşma; Cloudflare’de SIGNING_KEY adıyla Secret olarak kaydet. X ve Y açık anahtarlardır ve uygulamaya yazılır.</p>
+        <button id="keygenBtn">İmza anahtarı üret</button><div id="keygenCikti"></div>
+      </div>
+
+      <div class="card">
+        <div class="row">
+          <label>Gün</label><input id="gun" class="kucuk" type="number" value="30" min="1" max="3650">
+          <label>Client</label><input id="cihaz" class="kucuk" type="number" value="2" min="1" max="50">
+          <label>Kanal</label><select id="lKanal"><option value="stable">Kararlı</option><option value="beta">Beta</option></select>
+          <label>Not</label><input id="not" class="orta" placeholder="örn. Ahmet" maxlength="100">
+        </div>
+        <label class="onay"><input type="checkbox" id="deneme"><span>Deneme lisansı (en çok 14 gün, 1 client)</span></label>
+        <div class="row"><button id="olusturBtn">Oluştur</button></div>
+        <div class="msg" id="olusturMsg"></div>
+      </div>
+
+      <div class="card">
+        <div class="row ara"><h3>Liste</h3><div class="row"><input id="lAra" placeholder="Ara (anahtar, not, e-posta)"><button class="o k" id="yenileBtn">Yenile</button></div></div>
+        <div class="msg" id="listeMsg"></div>
+        <div class="tw"><table><thead><tr><th>Anahtar</th><th>Durum</th><th>Bitiş</th><th>Client</th><th title="Son 24 saatte bağlanan farklı IP sayısı">IP (24s)</th><th>Son görülme</th><th>Üye / Not</th><th>İşlem</th></tr></thead><tbody id="tbody"></tbody></table></div>
+      </div>
+    </section>
+
+    <section data-s="uye" hidden>
+      <h2>Üyeler</h2>
+      <p class="alt-baslik">Kayıtları onayla, geçici şifre ver, iki adımlı doğrulamayı sıfırla.</p>
+      <div class="card">
+        <div class="row ara"><h3>Hesaplar</h3><button class="o k" id="uYenile">Yenile</button></div>
+        <div class="msg" id="uListeMsg"></div>
+        <div class="tw"><table><thead><tr><th>E-posta</th><th>Rol</th><th>Durum</th><th>Lisans anahtarı</th><th>Kayıt</th><th>İşlem</th></tr></thead><tbody id="uTbody"></tbody></table></div>
+      </div>
+      <div class="card">
+        <h3>Yönetici hesabı oluştur</h3>
+        <p class="not">Lisans anahtarı gerektirmez. Şifre en az 10 karakter olmalı; ilk girişte iki adımlı doğrulama kurulur.</p>
+        <div class="row"><input id="aEp" type="email" placeholder="E-posta" class="orta"><input id="aSf" type="password" placeholder="Şifre" autocomplete="new-password"><button id="aBtn">Oluştur</button></div>
+        <div class="msg" id="aMsg"></div>
+      </div>
+    </section>
+
+    <section data-s="gor" hidden>
+      <h2>Görseller</h2>
+      <p class="alt-baslik">assets ve refs klasörünü seç. Aynı adlı dosyalar güncellenir; .ref dosyaları refs/ altına yüklenir. Her kullanıcının indirdiği PNG’ye ona özel görünmez bir damga eklenir.</p>
+      <div class="card">
+        <div class="row"><input type="file" id="klasorSec" webkitdirectory multiple><button id="yukleBtn">Yüklemeyi başlat</button><button class="o" id="ozetBtn" title="SHA-256 özetlerini hesaplar (yeni yüklemelerde otomatik; eski dosyalar için bir kez çalıştır).">Özetleri yenile</button></div>
+        <div class="bar gizli" id="barDis"><div id="barIc"></div></div>
+        <div class="msg" id="yukleMsg"></div>
+      </div>
+      <div class="card">
+        <div class="row ara"><h3>Sunucudaki dosyalar</h3><button class="o k" id="gYenile">Yenile</button></div>
+        <div class="msg" id="gListeMsg"></div>
+        <div class="tw"><table><thead><tr><th>Ad</th><th>Boyut</th><th>Güncelleme</th><th></th></tr></thead><tbody id="gTbody"></tbody></table></div>
+      </div>
+      <div class="card">
+        <h3>Sızıntı kaynağı bul</h3>
+        <p class="not">Dışarıda dolaşan bir görsel dosyasını seç; damgası hangi lisansa ait olduğunu gösterir.</p>
+        <div class="row"><input type="file" id="damgaDosya"><button class="o" id="damgaBtn">Damgayı ara</button></div>
+        <div class="msg" id="damgaMsg"></div>
+      </div>
+    </section>
+
+    <section data-s="sur" hidden>
+      <h2>Sürüm</h2>
+      <p class="alt-baslik">Yeni sürümü kararlı ya da beta kanalına yayınla.</p>
+      <div class="card"><h3>Yayındaki sürümler</h3><div id="surumBilgi"></div></div>
+      <div class="card">
+        <h3>Yeni sürüm yayınla</h3>
+        <div class="row">
+          <label>Sürüm</label><input id="sSurum" class="kucuk" placeholder="1.1.1">
+          <label>Minimum</label><input id="sMin" class="orta" placeholder="boş = zorunlu değil">
+          <label>Kanal</label><select id="sKanal"><option value="stable">Kararlı</option><option value="beta">Beta</option></select>
+        </div>
+        <div class="row"><input type="file" id="sDosya" accept=".exe"></div>
+        <div class="row"><textarea id="sImza" placeholder="Çevrimdışı imza (tools/imza/surum_imzala.mjs çıktısındaki imza). Anahtar tanımlıysa zorunlu."></textarea></div>
+        <div class="row"><button id="sYukle">Yükle ve yayınla</button></div>
+        <p class="not">Sürüm numarası AHK’deki LISANS_SURUM ile aynı olmalı. Minimum sürüm doluysa daha eski uygulamalar açılmaz. İmza için önce exe’nin SHA-256 ve boyutuna göre imzala: <span class="m">node tools/imza/surum_imzala.mjs surum "Axii Software.exe" 1.1.1 stable</span></p>
+        <div class="bar gizli" id="sBarDis"><div id="sBarIc"></div></div>
+        <div class="msg" id="sMsg"></div>
+      </div>
+      <div class="card">
+        <h3>Minimum sürümü değiştir</h3>
+        <div class="row"><select id="sMinKanal"><option value="stable">Kararlı</option><option value="beta">Beta</option></select><input id="sMin2" class="orta" placeholder="boş = kısıtlama yok"><button class="o" id="sMinBtn">Kaydet</button></div>
+        <div class="msg" id="sMinMsg"></div>
+      </div>
+    </section>
+
+    <section data-s="ayr" hidden>
+      <h2>Uzak ayarlar</h2>
+      <p class="alt-baslik">Uygulamanın ayarlarını yeni sürüm çıkarmadan değiştir. Değerler imzalanır ve uygulama açıkken kısa sürede uygulanır.</p>
+      <div class="card">
+        <div class="row"><label>Kanal</label><select id="ayKanal"><option value="stable">Kararlı</option><option value="beta">Beta</option></select>
+          <input id="ayNot" class="orta" placeholder="Not (isteğe bağlı)" maxlength="120">
+          <button id="ayYayinla">Yayınla</button><button class="o" id="ayVarsayilan">Varsayılana döndür</button></div>
+        <div class="msg" id="ayMsg"></div>
+      </div>
+      <div class="card" id="ayForm"></div>
+      <div class="card"><h3>Sürüm geçmişi</h3><div class="tw"><table><thead><tr><th>No</th><th>Zaman</th><th>Kim</th><th>Değer</th><th>Not</th><th></th></tr></thead><tbody id="ayGecmis"></tbody></table></div></div>
+    </section>
+
+    <section data-s="srv" hidden>
+      <h2>Sunucu</h2>
+      <p class="alt-baslik">Bakım, kapatma anahtarı, paylaşım tespiti ve adres listesi.</p>
+      <div class="card">
+        <h3>Bakım ve kapatma</h3>
+        <p class="not">Bakım: kısa süreli, uygulama tolerans süresince çalışmaya devam eder. Kapatma: tüm uygulamalar bu mesajla durur. Boş bırakıp kaydedersen kapanır.</p>
+        <div class="row"><label>Bakım mesajı</label><input id="gBakim" class="tam" maxlength="200"></div>
+        <div class="row"><label>Kapatma mesajı</label><input id="gKill" class="tam" maxlength="200"></div>
+        <div class="row"><label>Paylaşım şüphesi</label><select id="gEylem"><option value="isaretle">Yalnızca işaretle</option><option value="askiya_al">Lisansı askıya al</option></select>
+          <label>Eşik (farklı IP / 24 sa)</label><input id="gMinIp" class="kucuk" type="number" min="3" max="50"></div>
+        <div class="row"><button id="gKaydet">Kaydet</button></div>
+        <div class="msg" id="gMsg"></div>
+      </div>
+      <div class="card">
+        <h3>Sunucu adresleri</h3>
+        <p class="not">Alan adı ya da yedek adres değişince uygulamaların yeni adrese geçmesi için imzalı liste. Önce <span class="m">node tools/imza/surum_imzala.mjs adres &lt;no&gt; &lt;adres1,adres2&gt;</span> ile imzala. Liste numarası her değişiklikte artmalı.</p>
+        <div class="row"><label>No</label><input id="eNo" class="kucuk" type="number" min="1"><input id="eListe" class="tam" placeholder="https://panel.alanadi.com,https://axii-lisans.xxx.workers.dev"></div>
+        <div class="row"><textarea id="eImza" placeholder="İmza (base64)"></textarea></div>
+        <div class="row"><button id="eKaydet">Yayınla</button></div>
+        <div class="msg" id="eMsg"></div>
+      </div>
+    </section>
+
+    <section data-s="des" hidden>
+      <h2>Destek</h2>
+      <p class="alt-baslik">Kullanıcı talepleri. Açık olanlar en üstte.</p>
+      <div class="row"><button class="o k" id="dYenile">Yenile</button></div>
+      <div class="msg" id="dMsg"></div>
+      <div id="dListe"></div>
+    </section>
+
+    <section data-s="log" hidden>
+      <h2>Kayıtlar</h2>
+      <p class="alt-baslik">Yönetici işlemleri (180 gün) ve uygulamalardan gelen hata bildirimleri (30 gün).</p>
+      <div class="card">
+        <div class="row ara"><h3>İşlem geçmişi</h3><button class="o k" id="logYenile">Yenile</button></div>
+        <div class="msg" id="logMsg"></div>
+        <div class="tw"><table><thead><tr><th>Zaman</th><th>Kim</th><th>İşlem</th><th>Hedef</th></tr></thead><tbody id="logTbody"></tbody></table></div>
+      </div>
+      <div class="card">
+        <h3>Uygulama hataları</h3>
+        <div class="msg" id="hataMsg"></div>
+        <div class="tw"><table><thead><tr><th>Zaman</th><th>Sürüm</th><th>Modül</th><th>Kod</th><th>Mesaj</th></tr></thead><tbody id="hataTbody"></tbody></table></div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script src="config.js"></script><script src="panel.js"></script>
+<script src="yonetim.js"></script>
+</body></html>
