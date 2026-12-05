@@ -1,2 +1,1 @@
-// Panel ile API aynı adresten geliyorsa boş kalır. GitHub Pages sürümünde tools/panel_github_hazirla.mjs burayı doldurur.
-window.AXII_API = "";
+window.AXII_API = "https://axii-lisans.axiisoftwaresystems.workers.dev";
